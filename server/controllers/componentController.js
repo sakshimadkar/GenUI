@@ -16,7 +16,7 @@ const generateComponent = async (req, res) => {
       return res.status(400).json({ message: 'Prompt and framework are required' })
 
     const result = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       messages: [
         {
           role: 'system',

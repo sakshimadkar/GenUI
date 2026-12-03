@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+const apiBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '') || 'http://localhost:5000'
+
 const API = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api` || 'http://localhost:5000/api',
+  baseURL: `${apiBaseUrl}/api`,
   withCredentials: true
 })
 
@@ -19,7 +21,7 @@ const generateComponent = async (prompt, framework) => {
     const res = await API.post('/components/generate', { prompt, framework })
     return { success: true, component: res.data.component }
   } catch (error) {
-    return { success: false, message: error.response?.data?.message || 'Something went wrong' }
+    return { success: false, message: error.response?.data?.message || error.message || 'Something went wrong' }
   }
 }
 
@@ -99,7 +101,7 @@ const getStats = async () => {
   try {
     const res = await API.get('/components/stats')
     return { success: true, stats: res.data.stats }
-  } catch (error) {
+  } catch {
     return { success: false }
   }
 }
